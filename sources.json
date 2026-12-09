@@ -1,21 +1,21 @@
 {
-  "version": "1.5.0",
+  "version": "1.8.0",
   "platforms": {
     "x86_64-linux": {
       "name": "pi-linux-x64.tar.gz",
-      "hash": "sha256-34cLoONEy3szWNjY8ZOXuLjSJahml4RzataKXCFp1Ts="
+      "hash": "sha256-rLlD4z5x/m9Nt4b4aXJNP0P6INzKxda2t+DXRhgxovA="
     },
     "aarch64-linux": {
       "name": "pi-linux-arm64.tar.gz",
-      "hash": "sha256-XVcRtIYAdWRzaC6GNgsCaxGr91keXREutBHU2iwQDZo="
+      "hash": "sha256-Ao8mzC0CUJG5lBk2YNXcCK1QpxtOwUkoZhrjyatuL54="
     },
     "x86_64-darwin": {
       "name": "pi-darwin-x64.tar.gz",
-      "hash": "sha256-9BsmzZoXVKviWeBaQh+zOwCTZ3nLB4PIk6Y4nRvS7g0="
+      "hash": "sha256-VPO/q8rCAsB4eqgOWUh5jk01r+7Y5JLauOEeHK0h7Ms="
     },
     "aarch64-darwin": {
       "name": "pi-darwin-arm64.tar.gz",
-      "hash": "sha256-qb8NgtWNKn0zf0rkFxtfyev/5CUJUnqDE2TEtlrfLN8="
+      "hash": "sha256-1eNPR+6lbsCq1u8aO+u3JW3DM5LK5bZC9Ro1qEQ2BMQ="
     }
   }
 }
