@@ -58,13 +58,13 @@ computes their SHA-256 hashes, verifies upstream `SHA256SUMS`, and atomically
 replaces `sources.json` only when everything verifies.
 
 Release checksums are **not independent signatures**. This trusts upstream
-GitHub releases; review changes before accepting new pins. The build itself uses
-the committed hashes, not mutable release metadata.
+GitHub releases. The build itself uses the committed hashes, not mutable release
+metadata.
 
-After you push this repository to GitHub, an included workflow checks every six
-hours, builds/tests x86_64-linux, then opens an update PR. It does not auto-merge.
-Enable Actions' **Allow GitHub Actions to create and approve pull requests**
-repository setting. No remote has been created or configured on this VM.
+The GitHub Actions workflow checks every six hours. If the pins change, it runs
+the updater tests and builds for x86_64-linux before pushing the update directly
+to `main`. The workflow needs `contents: write` and must be allowed to push to
+`main`. Pushes made with `GITHUB_TOKEN` do not trigger the separate build workflow.
 
 ## Development and tests
 
@@ -96,7 +96,7 @@ nix-build
 
 ## Packaging details and scope
 
-- Pins **1.5.0**, released November 2, 2026.
+- See [`sources.json`](sources.json) for the current pinned version.
 - As checked November 7, 2026, Nixpkgs **master already has 1.5.0**;
   the **nixos-26.05** branch still has 0.75.4. This repository is an independent
   stable-channel override, not an unsubmitted version bump for master.
@@ -119,9 +119,9 @@ nix-build
   preferred Node installation. The core executable embeds its own Bun runtime.
 - Disables version-check notices and telemetry by default; callers can override
   the corresponding environment variables. Update through Nix, not `pi update self`.
-- Assets are pinned for x86_64/aarch64 Linux and macOS. **Both x86_64-linux and
-  aarch64-linux have been built and runtime-tested natively.** macOS still needs
-  native testing; cross-compilation is not claimed.
+- Assets are pinned for x86_64/aarch64 Linux and macOS. Version 1.5.0 was built
+  and runtime-tested natively on both Linux architectures. Automatic updates
+  validate only x86_64-linux. macOS still needs native testing.
 
 ## This VM
 
